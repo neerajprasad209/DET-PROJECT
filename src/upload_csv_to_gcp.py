@@ -1,6 +1,7 @@
 from google.cloud import storage
 from utils.logger import get_logger
 from utils.custom_exception import CustomException
+from config.path_config import LOGS_DIR, secret_path
 import os
 import glob
 
@@ -28,7 +29,7 @@ def upload_latest_csv_to_gcp(output_dir, bucket_name, destination_blob_prefix):
         logger.info(f"Latest CSV found: {latest_file}")
 
         # Initialize GCP client
-        client = storage.Client()
+        client = storage.Client.from_service_account_json(secret_path)
         bucket = client.bucket(bucket_name)
         
         # Destination path in bucket

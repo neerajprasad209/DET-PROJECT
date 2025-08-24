@@ -6,4 +6,4 @@ OTPUT_DIR = "output"
 
 bucket_name = "fitness-csv-data"
 
-destination_blob_name = "XXXXXXXXXXXXXXXXXX"
+secret_path = "secret/boreal-diode-468312-s3-fe7f4ec8de85.json"
